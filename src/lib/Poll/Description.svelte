@@ -2,7 +2,7 @@
 	import type { poll } from "./interface";
     import { page } from '$app/stores';
 
-    export let limit:number, poll:poll, onHoverGroup:boolean = false, Class = ""
+    export let limit:number, poll:any, onHoverGroup:boolean = false, Class = ""
 
     let readMore = false
 </script>
