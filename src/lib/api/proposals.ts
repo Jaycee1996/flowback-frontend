@@ -20,11 +20,12 @@ export class ProposalsApi {
     return apiClient<ApiResponse<ProposalVote>>(`group/poll/${pollId}/proposal/votes`);
   }
 
-  static async createProposal(pollId: string, data: CreateProposalData): Promise<void> {
-    await apiClient(`group/poll/${pollId}/proposal/create`, {
+  static async createProposal(pollId: string, data: CreateProposalData): Promise<number> {
+    const response = await apiClient<number>(`group/poll/${pollId}/proposal/create`, {
       method: 'POST',
       body: data
     });
+    return response;
   }
 
   static async updateVotes(pollId: string, proposals: number[]): Promise<void> {
